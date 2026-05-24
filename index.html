@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" href="https://media.discordapp.net/attachments/1301851303395201056/1507981611822747669/ab67706c0000da8474826aae8849b9dab76c1f52.jpg?ex=6a13e0d1&is=6a128f51&hm=b9a3d314641911cdfbde42dff97712e296105c26bb59a715f8dc596e28158341&=&format=webp"UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEARFORCE</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;}
+  img{pointer-events:none;-webkit-user-drag:none;user-drag:none;}
+  input{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;}
+  :root{
+    --bg:#111318;--surface:#1a1d26;--card:#1e2230;--border:#2a2f3e;
+    --accent:#00e5ff;--accent2:#ff4a4a;--text:#e8eaf0;--muted:#6b7280;--muted2:#9ca3af;
+    /* Maker Colors */
+    --razer:#00c853;--logicool:#2979ff;--zowie:#ff6d00;--pulsar:#c084fc;--finalmouse:#fbbf24;
+    --asus:#ff1744;--lg:#c51162;--endgame:#ffffff;--ninjutso:#ff3366;
+  }
+  body{background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;min-height:100vh}
+  .layout{display:flex;height:100vh;min-height:600px}
+
+  /* LEFT LIST */
+  .list-panel{width:240px;min-width:200px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;z-index:2;}
+  
+  /* 左上ロゴエリア（ホームへ戻るボタン化） */
+  .list-header{padding:.9rem 1rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.2s;}
+  .list-header:hover{background:rgba(0,229,255,0.03);}
+  .list-logo{font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;color:var(--accent);letter-spacing:.08em;text-shadow:0 0 10px rgba(0,229,255,.3)}
+  .list-sub{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-top:2px}
+
+  /* SOUND TOGGLE */
+  .sound-control{padding:.8rem 1rem;border-top:1px solid var(--border);background:var(--surface);color:var(--muted);font-family:'Rajdhani',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:.6rem;transition:all .2s;letter-spacing:.05em;}
+  .sound-control:hover{background:rgba(255,255,255,.02);color:var(--text);}
+  .sound-control.active{color:var(--accent);background:rgba(0,229,255,.05);}
+  .sound-control.active .s-icon{text-shadow:0 0 8px var(--accent);}
+
+  /* CATEGORY TABS */
+  .category-row{display:flex;border-bottom:1px solid var(--border);background:var(--card)}
+  .cat-tab{flex:1;text-align:center;padding:.7rem;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;color:var(--muted);transition:all .15s;letter-spacing:.05em}
+  .cat-tab.active{color:var(--accent);border-bottom:2px solid var(--accent);background:rgba(0,229,255,.05);text-shadow:0 0 8px rgba(0,229,255,.4)}
+  .cat-tab:hover:not(.active){color:var(--text);background:rgba(255,255,255,.02)}
+
+  /* FILTERS */
+  .filter-row{padding:.6rem .8rem;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:.35rem;background:var(--surface)}
+  .fchip{font-size:.6rem;padding:.2rem .5rem;border-radius:2px;border:1px solid var(--border);color:var(--muted);cursor:pointer;font-family:'Noto Sans JP',sans-serif;background:transparent;transition:all .15s}
+  .fchip.active,.fchip:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,229,255,.05);box-shadow:0 0 8px rgba(0,229,255,.2)}
+
+  /* SORT ROW */
+  .sort-row{padding:.4rem .8rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.3rem;background:rgba(0,0,0,.15);flex-wrap:wrap}
+  .sort-label{font-size:.55rem;color:var(--muted);font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.08em;margin-right:.2rem;white-space:nowrap}
+  .sort-btn{font-size:.58rem;padding:.18rem .45rem;border-radius:2px;border:1px solid var(--border);color:var(--muted);cursor:pointer;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.05em;background:transparent;transition:all .15s;white-space:nowrap}
+  .sort-btn.active,.sort-btn:hover{border-color:var(--accent2);color:var(--accent2);background:rgba(255,74,74,.06);box-shadow:0 0 6px rgba(255,74,74,.15)}
+
+  /* LIST ITEM TAGS */
+  .li-tags{display:flex;gap:.25rem;flex-wrap:wrap;margin-top:3px}
+  .li-tag{font-size:.52rem;padding:.1rem .35rem;border-radius:2px;border:1px solid rgba(0,229,255,.25);color:rgba(0,229,255,.7);background:rgba(0,229,255,.04);font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+
+  /* DEVICE LIST */
+  .device-list{overflow-y:auto;flex:1}
+  .device-list::-webkit-scrollbar{width:3px}
+  .device-list::-webkit-scrollbar-thumb{background:var(--border)}
+  .list-item{padding:.65rem .9rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s;display:flex;flex-direction:column;gap:2px}
+  .list-item:hover{background:rgba(0,229,255,.04)}
+  .list-item.active{background:rgba(0,229,255,.08);border-left:2px solid var(--accent)}
+  .li-name{font-family:'Rajdhani',sans-serif;font-size:.85rem;font-weight:600;color:var(--text);line-height:1.2}
+  .li-maker{font-size:.65rem;color:var(--muted);margin-top:1px;font-weight:500;}
+  .li-price{font-family:'Rajdhani',sans-serif;font-size:.8rem;color:var(--muted2);margin-top:2px}
+  
+  .new-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-right:5px;vertical-align:2px;box-shadow:0 0 5px var(--accent)}
+  .warn-dot{background:var(--accent2);box-shadow:0 0 5px var(--accent2)}
+
+  /* DETAIL PANEL */
+  .detail-panel{
+    flex:1;overflow-y:auto;background-color:var(--bg);
+    background-size:cover;background-position:center;
+    background-attachment:fixed;position:relative;
+  }
+  .detail-panel::-webkit-scrollbar{width:4px}
+  .detail-panel::-webkit-scrollbar-thumb{background:var(--accent)}
+
+  /* STATUS BADGE */
+  .status-badge {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 50;
+    background: #040a07; 
+    border: 1px solid #104a2d;
+    border-radius: 30px;
+    padding: 0.35rem 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+  }
+  .status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #00ffff 50%, #ff66cc 50%);
+    box-shadow: 0 0 10px 3px rgba(255, 102, 204, 0.4);
+  }
+  .status-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #a3efc8; 
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-top: 1px;
+  }
+
+  /* HOME SCREEN */
+  .home-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    padding: 2rem;
+    text-align: center;
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .home-top-badge {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 0.3rem 0.8rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #e8eaf0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 0 18px rgba(255,255,255,0.06), inset 0 0 12px rgba(255,255,255,0.03);
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+  }
+  .home-top-badge .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent2);
+    box-shadow: 0 0 8px var(--accent2), 0 0 18px var(--accent2), 0 0 30px rgba(255,74,74,0.5);
+  }
+  .home-accent-text {
+    color: var(--accent2);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.35em;
+    margin-bottom: -0.5rem;
+    text-shadow: 0 0 10px var(--accent2), 0 0 25px rgba(255,74,74,0.7), 0 0 50px rgba(255,74,74,0.4);
+    animation: glowPulseRed 2.5s ease-in-out infinite;
+  }
+  @keyframes glowPulseRed {
+    0%, 100% { text-shadow: 0 0 10px var(--accent2), 0 0 25px rgba(255,74,74,0.7), 0 0 50px rgba(255,74,74,0.4); }
+    50%       { text-shadow: 0 0 18px var(--accent2), 0 0 40px rgba(255,74,74,0.9), 0 0 80px rgba(255,74,74,0.6); }
+  }
+  .home-main-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 6rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-transform: lowercase;
+    background: linear-gradient(180deg, #ffffff 0%, #c8ccd8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 12px rgba(255,255,255,0.55)) drop-shadow(0 0 35px rgba(255,255,255,0.25)) drop-shadow(0 0 70px rgba(200,210,255,0.15));
+    animation: glowPulseWhite 3s ease-in-out infinite;
+  }
+  @keyframes glowPulseWhite {
+    0%, 100% { filter: drop-shadow(0 0 12px rgba(255,255,255,0.55)) drop-shadow(0 0 35px rgba(255,255,255,0.25)) drop-shadow(0 0 70px rgba(200,210,255,0.15)); }
+    50%       { filter: drop-shadow(0 0 22px rgba(255,255,255,0.85)) drop-shadow(0 0 55px rgba(255,255,255,0.4))  drop-shadow(0 0 100px rgba(200,210,255,0.25)); }
+  }
+  .home-subtitle {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #c8ccd8;
+    line-height: 1.8;
+    margin-top: 1rem;
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 14px rgba(200,210,255,0.45), 0 0 30px rgba(200,210,255,0.2);
+  }
+  .home-status-bar {
+    margin-top: 2.5rem;
+    background: rgba(46, 204, 113, 0.08);
+    border: 1px solid rgba(46, 204, 113, 0.45);
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    color: #2ecc71;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    box-shadow: 0 0 18px rgba(46,204,113,0.25), 0 0 40px rgba(46,204,113,0.12), inset 0 0 16px rgba(46,204,113,0.06);
+    text-shadow: 0 0 10px rgba(46,204,113,0.8), 0 0 22px rgba(46,204,113,0.5);
+    animation: glowPulseGreen 2s ease-in-out infinite;
+  }
+  @keyframes glowPulseGreen {
+    0%, 100% { box-shadow: 0 0 18px rgba(46,204,113,0.25), 0 0 40px rgba(46,204,113,0.12), inset 0 0 16px rgba(46,204,113,0.06); }
+    50%       { box-shadow: 0 0 28px rgba(46,204,113,0.45), 0 0 65px rgba(46,204,113,0.22), inset 0 0 24px rgba(46,204,113,0.10); }
+  }
+  .home-status-bar i { font-style: normal; background: #2ecc71; color: #000; border-radius: 50%; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: bold; box-shadow: 0 0 8px #2ecc71, 0 0 18px rgba(46,204,113,0.7); }
+  
+  /* SEARCH BAR (NEW LOGIC) */
+  .home-search-bar-wrapper {
+    margin-top: 2rem;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+  }
+  .home-search-bar {
+    background: rgba(17,19,24,0.7);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 30px;
+    padding: 0.4rem 0.4rem 0.4rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    transition: border-color 0.2s;
+  }
+  .home-search-bar:focus-within {
+    border-color: var(--accent2);
+    box-shadow: 0 8px 30px rgba(255, 74, 74, 0.2);
+  }
+  .search-icon {
+    font-size: 1.1rem;
+    margin-right: 0.8rem;
+    color: var(--muted);
+  }
+  .home-search-bar input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 0.9rem;
+    font-family: 'Noto Sans JP', sans-serif;
+    outline: none;
+  }
+  .home-search-bar input::placeholder {
+    color: var(--muted);
+  }
+  .home-search-btn {
+    background: var(--accent2);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    padding: 0.7rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 74, 74, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.2s;
+  }
+  .home-search-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px rgba(255, 74, 74, 0.6);
+  }
+
+  /* SEARCH SUGGESTIONS (DROPDOWN) */
+  .search-suggestions {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    background: rgba(26,29,38,0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    max-height: 250px;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    z-index: 100;
+    text-align: left;
+    display: none; /* hidden by default */
+  }
+  .search-suggestions::-webkit-scrollbar { width: 4px; }
+  .search-suggestions::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  
+  .suggestion-item {
+    padding: 0.8rem 1.2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .suggestion-item:last-child { border-bottom: none; }
+  .suggestion-item:hover { background: rgba(0,229,255,0.1); }
+  
+  .sugg-info { display: flex; flex-direction: column; gap: 3px; }
+  .sugg-name { font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 700; color: #fff; }
+  .sugg-maker { font-size: 0.65rem; color: var(--muted); font-weight: 700; }
+  .sugg-cat { 
+    font-family: 'Rajdhani', sans-serif; font-size: 0.65rem; font-weight: 700; 
+    padding: 0.2rem 0.5rem; border-radius: 3px; border: 1px solid var(--border); color: var(--muted2);
+  }
+  .suggestion-empty {
+    padding: 1rem; text-align: center; color: var(--muted); font-size: 0.8rem;
+  }
+
+  /* STATS */
+  .home-stats-container {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    perspective: 600px;
+  }
+  .home-stat-card {
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    min-width: 160px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    backdrop-filter: blur(5px);
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    cursor: default;
+  }
+  .home-stat-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .home-stat-label {
+    font-size: 0.7rem;
+    color: var(--muted2);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* DETAIL INNER (個別デバイス表示用) */
+  .detail-inner{
+    max-width:480px;
+    margin:0 auto;
+    padding:3.5rem 1.5rem 4rem; 
+    position:relative;z-index:1;
+  }
+
+  .dd-header{background:rgba(26,29,38,0.7);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.05);border-radius:4px;padding:.8rem 1.2rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,.3)}
+  .dd-name{font-family:'Rajdhani',sans-serif;font-size:1.2rem;font-weight:700;color:var(--text);text-shadow:0 0 10px rgba(255,255,255,0.2)}
+  .dd-maker{font-size:.7rem;color:var(--muted);margin-right:auto;margin-left:12px;font-weight:700;letter-spacing:.05em}
+  
+  .img-area{background:rgba(26,29,38,0.6);backdrop-filter:blur(8px);border:1px solid rgba(0,229,255,0.2);border-radius:4px;height:220px;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;position:relative;overflow:hidden;box-shadow:0 0 20px rgba(0,229,255,0.05), inset 0 0 15px rgba(0,229,255,0.05);}
+  .img-area img{height:150px;width:auto;max-width:280px;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.9)); transition:transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)}
+  .img-area:hover img{transform:scale(1.1)}
+  .img-badge{position:absolute;top:10px;right:10px;font-family:'Rajdhani',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.1em;padding:.3rem .7rem;border-radius:2px;text-transform:uppercase;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+  .badge-new{background:var(--accent);color:#000}
+  .badge-warn{background:var(--accent2);color:#fff}
+
+  .tags-container{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+  .spec-tag{background:rgba(0,229,255,0.08);backdrop-filter:blur(4px);border:1px solid rgba(0,229,255,0.4);border-radius:3px;padding:.35rem .7rem;font-family:'Rajdhani',sans-serif;font-size:.75rem;color:var(--accent);font-weight:700;letter-spacing:.05em;box-shadow:0 0 10px rgba(0,229,255,0.1)}
+
+  .spec-table{width:100%;border-collapse:separate;border-spacing:0 6px;margin-bottom:1.5rem;background:transparent;border:none;}
+  .spec-table tr{background:rgba(26,29,38,0.7);backdrop-filter:blur(4px);box-shadow:0 2px 8px rgba(0,0,0,0.2);transition:background 0.2s;}
+  .spec-table tr:hover{background:rgba(35,40,53,0.8);}
+  .spec-table td{padding:.75rem 1rem;font-size:.8rem;border-top:1px solid rgba(255,255,255,0.02);border-bottom:1px solid rgba(0,0,0,0.2);line-height:1.4}
+  .spec-table td:first-child{background:rgba(30,34,48,0.5);color:var(--muted2);width:38%;font-size:.75rem;font-weight:600;border-radius:4px 0 0 4px;letter-spacing:.05em;}
+  .spec-table td:last-child{color:var(--text);text-align:right;font-weight:500;border-radius:0 4px 4px 0;}
+  .spec-highlight{font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:600;color:var(--accent)!important;text-shadow:0 0 8px rgba(0,229,255,0.3)}
+
+  .comment-box{background:rgba(30,34,48,0.6);backdrop-filter:blur(6px);border-left:3px solid var(--accent);border-right:1px solid rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.02);border-bottom:1px solid rgba(0,0,0,0.2);padding:1.2rem;margin-bottom:1.8rem;font-size:.8rem;color:#c9ced9;line-height:1.7;border-radius:0 4px 4px 0;position:relative;}
+  .comment-box::before{content:'"';position:absolute;top:-10px;left:10px;font-size:3rem;font-family:serif;color:rgba(0,229,255,0.1);pointer-events:none;}
+
+  /* MAKER COLORS */
+  .maker-Razer{color:var(--razer)!important}
+  .maker-Logicool{color:var(--logicool)!important}
+  .maker-ZOWIE{color:var(--zowie)!important}
+  .maker-Pulsar{color:var(--pulsar)!important}
+  .maker-Finalmouse{color:var(--finalmouse)!important}
+  .maker-ASUS{color:var(--asus)!important}
+  .maker-LG{color:var(--lg)!important}
+  .maker-ENDGAME{color:var(--endgame)!important}
+  .maker-Ninjutso{color:var(--ninjutso)!important}
+  .maker-Wooting{color:#00e676!important}
+  .maker-G{color:var(--logicool)!important}
+
+  .price-row{text-align:right;margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:flex-end;padding:0 .5rem;background:rgba(26,29,38,0.4);border-radius:4px;padding:1rem;}
+  .price-label{font-size:.75rem;color:var(--muted);text-align:left;}
+  .price-main{font-family:'Rajdhani',sans-serif;font-size:1.8rem;font-weight:700;color:var(--accent);line-height:1;text-shadow:0 0 10px rgba(0,229,255,0.3)}
+  .price-note{font-size:.6rem;color:var(--muted);display:block;margin-top:4px}
+  
+  .cta-btn{display:block;width:100%;padding:1.1rem;text-align:center;background:transparent;border:2px solid var(--accent);border-radius:4px;color:var(--accent);font-family:'Rajdhani',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:.15em;cursor:pointer;transition:all .2s ease;text-decoration:none;box-shadow:0 0 15px rgba(0,229,255,.1);text-shadow:0 0 5px rgba(0,229,255,.5);}
+  .cta-btn:hover{background:var(--accent);color:#000;text-shadow:none;box-shadow:0 0 25px rgba(0,229,255,.4);transform:translateY(-2px);}
+
+  /* FEATURES SECTION */
+  .features-section {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5rem 2rem 4rem;
+    text-align: left;
+  }
+  .features-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  .features-label-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent2);
+    box-shadow: 0 0 8px var(--accent2);
+    flex-shrink: 0;
+  }
+  .features-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+  }
+  .features-title-jp {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+  }
+  .features-divider {
+    width: 48px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 2px;
+    margin-bottom: 2.5rem;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+  .feature-card {
+    background: rgba(26,29,38,0.55);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 1.8rem 1.5rem 1.5rem;
+    position: relative;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+  }
+  .feature-card:hover {
+    background: rgba(30,35,50,0.7);
+    border-color: transparent;
+    animation: rainbowShadow 2s linear infinite;
+  }
+  @keyframes rainbowShadow {
+    0%   { box-shadow: 0 0 0 2px #ff0000; }
+    14%  { box-shadow: 0 0 0 2px #ff7700; }
+    28%  { box-shadow: 0 0 0 2px #ffff00; }
+    42%  { box-shadow: 0 0 0 2px #00ff00; }
+    57%  { box-shadow: 0 0 0 2px #00ffff; }
+    71%  { box-shadow: 0 0 0 2px #0000ff; }
+    85%  { box-shadow: 0 0 0 2px #8b00ff; }
+    100% { box-shadow: 0 0 0 2px #ff0000; }
+  }
+  .feature-num {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .feature-icon {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 8px;
+  }
+  .feature-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.6rem;
+  }
+  .feature-desc {
+    font-size: 0.78rem;
+    color: var(--muted2);
+    line-height: 1.7;
+  }
+  .feature-line {
+    margin-top: 1.2rem;
+    width: 2rem;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+    opacity: 0.5;
+    transition: width 0.3s, opacity 0.3s;
+  }
+  .feature-card:hover .feature-line {
+    width: 3.5rem;
+    opacity: 1;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    background: rgba(10,11,15,0.85);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    padding: 2.5rem 3rem 0;
+    margin-top: 2rem;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .08em;
+    text-shadow: 0 0 10px rgba(0,229,255,.3);
+    margin-bottom: .4rem;
+  }
+  .footer-tagline {
+    font-size: .7rem;
+    color: var(--muted);
+    letter-spacing: .04em;
+    line-height: 1.6;
+    max-width: 220px;
+  }
+  .footer-contact-btn {
+    margin-top: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem 1.1rem;
+    border-radius: 4px;
+    border: 1px solid rgba(0,229,255,.35);
+    background: rgba(0,229,255,.05);
+    color: var(--accent);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    cursor: pointer;
+    transition: all .2s;
+    text-decoration: none;
+    box-shadow: 0 0 10px rgba(0,229,255,.12);
+  }
+  .footer-contact-btn:hover {
+    background: rgba(0,229,255,.12);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(0,229,255,.3), inset 0 0 12px rgba(0,229,255,.06);
+    text-shadow: 0 0 8px rgba(0,229,255,.6);
+    transform: translateY(-1px);
+  }
+  .footer-contact-btn .fc-icon { font-size: .95rem; }
+  .footer-nav {
+    display: flex;
+    gap: 3rem;
+  }
+  .footer-nav-col {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+  .footer-nav-head {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: .2rem;
+  }
+  .footer-nav-item {
+    font-size: .75rem;
+    color: var(--muted2);
+    cursor: pointer;
+    transition: color .15s;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .footer-nav-item:hover { color: var(--accent); }
+  .footer-status-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #2ecc71;
+    box-shadow: 0 0 6px #2ecc71;
+    flex-shrink: 0;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .9rem 0;
+    font-size: .65rem;
+    color: var(--muted);
+    letter-spacing: .05em;
+  }
+  .footer-ver {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    color: var(--accent2);
+    font-size: .7rem;
+    letter-spacing: .1em;
+  }
+
+  /* NEWS SECTION */
+  .news-section {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem 2.5rem;
+  }
+  .news-panel {
+    background: rgba(18,20,28,0.85);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+  }
+  .news-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .news-panel-left {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .news-bell {
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+  .news-panel-title {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .news-count {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .news-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .news-item {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.15s;
+  }
+  .news-item:last-child { border-bottom: none; }
+  .news-item:hover { background: rgba(255,255,255,0.02); }
+  .news-item-top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
+  }
+  .news-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 0.15rem 0.55rem;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+  .news-tag-update { background: rgba(0,229,255,0.15); color: var(--accent); }
+  .news-tag-info    { background: rgba(255,255,255,0.08); color: var(--muted2); }
+  .news-tag-warn    { background: rgba(255,74,74,0.15); color: var(--accent2); }
+  .news-pin {
+    font-size: 0.8rem;
+  }
+  .news-item-title {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .news-item-body {
+    font-size: 0.78rem;
+    color: var(--muted2);
+    line-height: 1.75;
+    margin-bottom: 0.6rem;
+  }
+  .news-item-date {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* NOTICE SECTION */
+  .notice-section {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+  .notice-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .notice-icon {
+    color: #f59e0b;
+    font-size: 1rem;
+    text-shadow: 0 0 10px rgba(245,158,11,0.5);
+  }
+  .notice-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #f59e0b;
+    text-transform: uppercase;
+  }
+  .notice-body {
+    background: rgba(245,158,11,0.04);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-left: 3px solid #f59e0b;
+    border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.5rem;
+    font-size: 0.8rem;
+    color: var(--muted2);
+    line-height: 1.8;
+    min-height: 80px;
+  }
+
+  @media(max-width:768px){
+    .home-main-title { font-size: 4rem; }
+    .home-stats-container { gap: 1rem; }
+    .home-stat-card { min-width: 130px; padding: 1rem; }
+    .home-stat-num { font-size: 1.8rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .features-title { font-size: 2rem; }
+    .features-title-jp { font-size: 1.6rem; }
+    .site-footer { padding: 2rem 1.2rem 0; }
+    .footer-nav { gap: 1.5rem; }
+  }
+  @media(max-width:600px){
+    .list-panel{width:160px;min-width:140px;}
+    .li-name{font-size:.75rem}
+    .detail-inner{padding:3.5rem .8rem 3rem;}
+    .spec-table td{padding:.6rem .8rem;}
+    .price-main{font-size:1.5rem;}
+    .status-badge { top: 0.8rem; right: 0.8rem; padding: 0.25rem 0.6rem; }
+    .status-text { font-size: 0.65rem; }
+    .status-dot { width: 7px; height: 7px; }
+    .home-main-title { font-size: 3rem; }
+    .home-search-bar { padding: 0.3rem 0.3rem 0.3rem 1rem; }
+    .home-search-btn { padding: 0.6rem 1rem; font-size: 0.8rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <div class="list-panel">
+    <div class="list-header" id="home-btn">
+      <div class="list-logo">GEAR FORCE</div>
+      <div class="list-sub">ゲーミングデバイス比較</div>
+    </div>
+    
+    <div class="category-row" id="cat-tabs">
+      <div class="cat-tab active" data-cat="mouse">MOUSE</div>
+      <div class="cat-tab" data-cat="keyboard">KEYBOARD</div>
+      <div class="cat-tab" data-cat="monitor">MONITOR</div>
+    </div>
+
+    <div class="filter-row" id="frow"></div>
+
+    <div class="sort-row" id="srow">
+      <span class="sort-label">並び替え</span>
+      <div class="sort-btn active" data-sort="default">デフォルト</div>
+      <div class="sort-btn" data-sort="abc">ABC順</div>
+      <div class="sort-btn" data-sort="price-asc">価格 ↑</div>
+      <div class="sort-btn" data-sort="price-desc">価格 ↓</div>
+    </div>
+    
+    <div class="device-list" id="dlist"></div>
+
+    <div class="sound-control" id="sound-toggle">
+      <span class="s-icon">🔇</span>
+      <span class="s-text">SOUND: OFF</span>
+    </div>
+  </div>
+
+  <div class="detail-panel" id="detail-panel">
+    <div class="status-badge">
+      <div class="status-dot"></div>
+      <div class="status-text">ALL SYSTEMS OPERATIONAL</div>
+    </div>
+    <div id="detail"></div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <div class="footer-logo">GEAR FORCE</div>
+          <div class="footer-tagline">妥協という概念がない、新世代デバイスプラットフォーム</div>
+          <a class="footer-contact-btn" href="syangdou56@gmail.com">
+            <span class="fc-icon">✉</span> お問い合わせ
+          </a>
+        </div>
+        <div class="footer-nav">
+          <div class="footer-nav-col">
+            <div class="footer-nav-head">カテゴリ</div>
+            <div class="footer-nav-item" data-cat="mouse">マウス一覧</div>
+            <div class="footer-nav-item" data-cat="keyboard">キーボード一覧</div>
+            <div class="footer-nav-item" data-cat="monitor">モニター一覧</div>
+          </div>
+          <div class="footer-nav-col">
+            <div class="footer-nav-head">情報</div>
+            <div class="footer-nav-item footer-nav-status">
+              <span class="footer-status-dot"></span>システム稼働中
+            </div>
+            <div class="footer-nav-item footer-nav-sound" id="footer-sound-btn">
+              <span id="footer-sound-icon">🔇</span> サウンド設定
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 GEAR FORCE. All rights reserved.</span>
+        <span class="footer-ver">V 2.0</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// 音響システム (Web Audio API)
+// ==========================================
+let audioCtx = null;
+let isSoundEnabled = false;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playHoverSound() {
+  if (!isSoundEnabled || !audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
+  gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.05);
+}
+
+function playClickSound() {
+  if (!isSoundEnabled || !audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.02);
+  gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.02);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.03);
+}
+
+const soundToggleBtn = document.getElementById('sound-toggle');
+soundToggleBtn.addEventListener('click', () => {
+  isSoundEnabled = !isSoundEnabled;
+  if (isSoundEnabled) {
+    initAudio(); 
+    soundToggleBtn.classList.add('active');
+    soundToggleBtn.querySelector('.s-icon').textContent = '🔊';
+    soundToggleBtn.querySelector('.s-text').textContent = 'SOUND: ON';
+    playClickSound(); 
+  } else {
+    soundToggleBtn.classList.remove('active');
+    soundToggleBtn.querySelector('.s-icon').textContent = '🔇';
+    soundToggleBtn.querySelector('.s-text').textContent = 'SOUND: OFF';
+  }
+});
+
+document.querySelectorAll('.cat-tab').forEach(el => {
+  el.addEventListener('mouseenter', playHoverSound);
+  el.addEventListener('click', playClickSound);
+});
+
+const homeBtn = document.getElementById('home-btn');
+homeBtn.addEventListener('mouseenter', playHoverSound);
+homeBtn.addEventListener('click', () => {
+  playClickSound();
+  currentId = null; 
+  renderAll();
+});
+
+// ==========================================
+// 背景とデータロジック
+// ==========================================
+const backgroundGifs = [
+  "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZDNoNDIzYXBzNGx4Zmh1dHhhZWVhMzZsaWNsZGNtNW91cGFndGhsdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/UlCrVe6BWrI7dpL15G/giphy.gif",
+  "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExeDEwZzNpYzN3c25hNWRhMjdzYjQ1MmczNWw0aG5mZmVpNDRncXliaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/pCGyLbTeliIwqVU9Md/giphy.gif",
+  "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDlwYTJ5bGM5YWw3MHV3OTN6bno5emo1MjdraGJ3MXp1dXRwbTBhcSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MuBhFcUc4RznmuIYFP/giphy.gif",
+  "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXc5Ynh4b3JvZzIzMGI1ZGJhMGM1MHRmcG5yODh4NTJ3Y3l5bXRmNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/b3iPtzaDxcnvupK5Sj/giphy.gif",
+];
+
+function setRandomBackground() {
+  const panel = document.getElementById('detail-panel');
+  if (!panel) return;
+  const last = localStorage.getItem('gf_last_bg');
+  const candidates = backgroundGifs.filter(g => g !== last);
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  localStorage.setItem('gf_last_bg', pick);
+  panel.style.backgroundImage = `linear-gradient(rgba(17, 19, 24, 0.9), rgba(17, 19, 24, 0.9)), url('${pick}')`;
+}
+ const DEVICES = [
+  // ---------- MOUSE ----------
+  {
+    id: "sora-v2", category: "mouse",
+    maker: "Ninjutso", name: "Sora V2",
+    image: "https://best-one.store/html/upload/save_image/0424172655_6628c24fafe38.png",
+    tags: ["39g", "穴なし軽量", "左右対称"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2, Apex",
+      "カラー": "ブラック / ホワイト",
+      "形状": "左右対称",
+      "重量": "39g",
+      "センサー": "PAW3395",
+      "スイッチ": "オプティカル",
+      "ポーリングレート": "最大8000Hz (別売)",
+      "連続使用時間": "最大80時間",
+      "発売日": "2024年2月"
+    },
+    comment: "穴あきなしで39gという驚異の軽さを実現したポリカーボネート製マウス。つまみ持ち・つかみ持ちに特化したシャープな操作感が魅力。",
+    price: "¥15,980", amazon: "https://ninjutso.com/products/ninjutso-sora-v2", isNew: true
+  },
+  {
+    id: "op1-8k", category: "mouse",
+    maker: "ENDGAME GEAR", name: "OP1 8k",
+    image: "https://img.endgamegear.com/images/GAMO-1288/640cddb77aece2205992801fb88f97a6.jpg",
+    tags: ["有線", "50.5g", "超低遅延"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2, OW2",
+      "カラー": "ブラック / ホワイト",
+      "形状": "左右対称（小型）",
+      "重量": "50.5g",
+      "センサー": "PAW3395",
+      "スイッチ": "Kailh GX",
+      "ポーリングレート": "最大8000 Hz",
+      "接続方式": "有線（パラコード）",
+      "発売日": "2024年2月"
+    },
+    comment: "有線ながら現在最強クラスの低遅延と鋭いクリック感を誇る競技向け特化モデル。極限の反応速度を求めるプレイヤー向け。",
+    price: "¥13,980", amazon: "https://www.amazon.co.jp/dp/B0CVXF88K4"
+  },
+  {
+    id: "zowie-u2", category: "mouse",
+    maker: "ZOWIE", name: "U2 Wireless",
+    image: "https://image.benq.com/is/image/benqco/01-u2-top?$ResponsivePreset$&fmt=png-alpha",
+    tags: ["60g", "高安定通信", "つかみ持ち特化"],
+    specs: {
+      "推奨タイトル": "CS2, VALORANT",
+      "カラー": "ブラック",
+      "形状": "左右対称（両サイドくぼみ）",
+      "重量": "60g",
+      "センサー": "PAW3395",
+      "スイッチ": "メカニカル",
+      "ポーリングレート": "1000 Hz",
+      "付属品": "エンハンスト・レシーバー",
+      "発売日": "2024年3月"
+    },
+    comment: "両サイドの深いくぼみが特徴で、つかみ持ちでの機動力を極限まで高めたZOWIEの最新対称モデル。通信の安定性は業界随一。",
+    price: "¥22,000", amazon: "https://www.amazon.co.jp/dp/B0CW1M2XG6"
+  },
+  {
+    id: "basilisk", category: "mouse",
+    maker: "Razer", name: "Basilisk V3 Pro 35K",
+    image: "https://assets2.razerzone.com/images/pnx.assets/62dd52710c7316e57f1107a6d8a0a14d/razer-basilisk-v3-pro.webp",
+    tags: ["112g", "多機能", "エルゴノミクス"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2",
+      "カラー": "ブラック / ホワイト / Phantom White",
+      "形状": "エルゴノミクス（右利き用）",
+      "重量": "112g",
+      "サイズ": "130.0 × 75.1 × 42.5 mm",
+      "推奨グリップ": "かぶせ持ち・つかみ持ち",
+      "センサー": "Focus Pro 35K Gen-2",
+      "スイッチ": "第3世代オプティカル",
+      "ポーリングレート": "最大8000Hz",
+      "連続使用時間": "最大140時間",
+      "発売日": "2025年11月"
+    },
+    comment: "11ボタン・4方向チルトホイール搭載の多機能マウス最高峰。FPSだけでなくマクロを多用するゲームや作業にも最適。",
+    price: "¥26,980", amazon: "https://www.amazon.co.jp/dp/B0DGH9K96Z"
+  },
+  {
+    id: "deathadder-v3", category: "mouse",
+    maker: "Razer", name: "DeathAdder V3 Pro",
+    image: "https://assets3.razerzone.com/LZufqyVl2jCUqKmH66_tKX2eRck=/300x300/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fhc9%2Fh51%2F9449963946014%2Fdeathadder-v3-pro-black-v2-500x500.png",
+    tags: ["64g", "最大1000Hz", "非対称エルゴ"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2",
+      "カラー": "ブラック / ホワイト",
+      "形状": "エルゴノミクス（非対称）",
+      "重量": "64g",
+      "サイズ": "128.0 × 68.0 × 44.0 mm",
+      "推奨グリップ": "かぶせ持ち・つかみ持ち",
+      "センサー": "Focus Pro 30K",
+      "スイッチ": "第3世代オプティカル。",
+      "ポーリングレート": "最大1000Hz",
+      "連続使用時間": "最大90時間",
+      "発売日": "2022年8月"
+    },
+    comment: "エルゴノミクス形状の完成形。数多くのプロに愛用されるロングセラーモデル。後継モデルあり。",
+    price: "¥19,170", amazon: "https://www.amazon.co.jp/dp/B0B79L184F" , isWarn: true
+  },
+  {
+    id: "prox-superlight-2c", category: "mouse",
+    maker: "Logicool G", name: "PRO X SUPERLIGHT 2c",
+    image: "https://resource.logitechg.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-x-superlight-2c-pdp/gallery/pro-x-superlight-2c-mouse-top-angle-offwhite-gallery-1.png",
+    tags: ["51g", "8000Hz", "コンパクト"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2",
+      "カラー": "ブラック / ホワイト",
+      "形状": "左右対称",
+      "重量": "51g",
+      "サイズ": "38.6 × 61.2 × 118.4 mm",
+      "推奨グリップ": "つかみ持ち・つまみ持ち",
+      "センサー": "HERO 2",
+      "スイッチ": "LIGHTFORCE ハイブリッドスイッチ",
+      "ポーリングレート": "最大8000 Hz",
+      "連続使用時間": "最大95時間",
+      "発売日": "2025年10月"
+    },
+    comment: "「2」からさらに進化し、51gまで軽量化されたコンパクトモデル。トップアスリートとの共同開発により、精度とスピードを極限まで高めている。",
+    price: "¥26,950", amazon: "https://gaming.logicool.co.jp/ja-jp/shop/p/pro-x-superlight-2c.910-007543"
+  },
+  {
+    id: "deathadder-v4", category: "mouse",
+    maker: "Razer", name: "DeathAdder V4 Pro",
+    image: "https://assets3.razerzone.com/9FvPlvujlrxafg7AbznLiEuAncE=/300x300/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fh01%2Fhf3%2F9926511951902%2Fdeathadder-v4-pro-black-500x500.png",
+    tags: ["73g", "8000Hz", "非対称エルゴ"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2",
+      "カラー": "ブラック / ホワイト",
+      "形状": "エルゴノミクス（非対称）",
+      "重量": "73g",
+      "サイズ": "128.0 × 68.0 × 44.0 mm",
+      "推奨グリップ": "かぶせ持ち・つかみ持ち",
+      "センサー": "Focus Pro 35K Optical",
+      "スイッチ": "第3世代オプティカル",
+      "ポーリングレート": "最大8000 Hz",
+      "連続使用時間": "最大120時間",
+      "発売日": "2025年7月"
+    },
+    comment: "最新スペック全部盛り。右利きエルゴノミクスの最高峰。",
+    price: "¥24,980", amazon: "https://www.amazon.co.jp/dp/B0DBC19Q18"
+  },
+  {
+    id: "viper-v4-pro", category: "mouse",
+    maker: "Razer", name: "Viper V4 Pro",
+    image: "https://assets3.razerzone.com/V_ROn1uwZTtCNoOLjBRGWrYqS48=/300x300/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fh57%2Fh60%2F10039373201438%2Fviper-v4-pro-white-2-500x500.png",
+    tags: ["約54g", "最大8000Hz", "左右対称"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2, LoL, OW2",
+      "カラー": "ブラック / ホワイト",
+      "形状": "左右対称",
+      "重量": "約54g",
+      "サイズ": "126.7 × 57.6 × 37.8 mm",
+      "推奨グリップ": "つかみ持ち・つまみ持ち",
+      "センサー": "Focus Pro 35K Optical",
+      "スイッチ": "第3世代オプティカル",
+      "ポーリングレート": "最大8000Hz",
+      "連続使用時間": "最大180時間",
+      "発売日": "2026年3月"
+    },
+    comment: "Viperシリーズの正統進化。極限の軽量ボディと驚異のスタミナ。",
+    price: "¥24,880", amazon: "https://www.amazon.co.jp/dp/B0DJ7K6X1P", isNew: true
+  },
+  {
+    id: "ultralightx-raw-carbon", category: "mouse",
+    maker: "Finalmouse",  name: "UltralightX Competition Raw Carbon",
+    image: "https://www.fumoshop.com/cdn/shop/files/fm-ultralightx-crc-01.jpg?v=1776130738&width=1000",
+    tags: ["約37g", "8000Hz", "左右対称"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2",
+      "カラー": "Raw Carbon",
+      "形状": "左右対称",
+      "重量": "約37g",
+      "サイズ": "S / M / L (3サイズ展開)",
+      "推奨グリップ": "つかみ持ち・つまみ持ち",
+      "センサー": "PAW3395",
+      "スイッチ": "Omron Optical",
+      "ポーリングレート": "最大8000 Hz",
+      "連続使用時間": "最大110時間",
+      "発売日": "2024年"
+    },
+    comment: "カーボン複合素材を採用した競技用モデル。驚異的な軽さと高ポーリングレートで、FPSの競技シーンにおける究極の操作性を実現。",
+    price: "¥31,480",
+    amazon: "https://www.fumoshop.com/products/finalmouse-ultralightx-competition-raw-carbon",
+    isWarn: false
+  },
+  {
+    id: "viper-v3-pro", category: "mouse",
+    maker: "Razer", name: "Viper V3 Pro",
+    image: "https://assets3.razerzone.com/2y2JG9RBGw3HijRRqX-7ZRsI4E4=/300x300/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fh08%2Fh61%2F9765618188318%2Fviper-v3-pro-black-500x500.png",
+    tags: ["54g", "8000Hz", "左右対称"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2",
+      "カラー": "ブラック / ホワイト",
+      "形状": "左右対称",
+      "重量": "54g",
+      "サイズ": "127.1 × 63.9 × 39.0 mm",
+      "推奨グリップ": "かぶせ持ち・つかみ持ち",
+      "センサー": "Focus Pro 35K Optical",
+      "スイッチ": "第2世代オプティカル",
+      "ポーリングレート": "最大8000 Hz",
+      "連続使用時間": "最大95時間",
+      "発売日": "2024年4月"
+    },
+    comment: "プロ使用率No.1のマウス。後継モデルあり。",
+    price: "¥24,980", amazon: "https://www.amazon.co.jp/dp/B0DBC19Q18", isWarn: true
+  },
+  {
+    id: "gprosl2", category: "mouse",
+    maker: "Logicool G", name: "PRO X SUPERLIGHT 2",
+    image: "https://gaming.logicool.co.jp/content/dam/gaming/en/products/pro-x-superlight-2-se-pdp/gallery/pro-x-superlight-2-se-black-top-angle-gallery-1.png",
+    tags: ["60g", "8000Hz", "左右対称"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2, LoL",
+      "カラー": "ブラック / ホワイト / マゼンタ",
+      "形状": "左右対称",
+      "重量": "60g",
+      "サイズ": "125.0 × 63.5 × 40.0 mm",
+      "推奨グリップ": "つかみ持ち・つまみ持ち",
+      "センサー": "HERO 2",
+      "スイッチ": "LIGHTFORCE",
+      "ポーリングレート": "最大8000 Hz",
+      "連続使用時間": "最大95時間",
+      "発売日": "2023年10月"
+    },
+    comment: "プロ使用率トップクラス。迷ったらこれの超定番モデル。後継モデルあり。",
+    price: "¥23,636", amazon: "https://www.amazon.co.jp/dp/B0CHM79C7J", isWarn: true
+  },
+  {
+    id: "superstrike", category: "mouse",
+    maker: "Logicool G", name: "PRO X 2 SUPERSTRIKE",
+    image: "https://resource.logitechg.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-x2-superstrike-pdp/2026/pro-x2-superstrike-top-angle-lifestyle-gallery-2.png",
+    tags: ["61g", "ラピッドトリガー", "最大8000Hz"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2",
+      "カラー": "ブラック / ホワイト",
+      "形状": "左右対称",
+      "重量": "61g",
+      "サイズ": "125 × 63.5 × 40mm",
+      "推奨グリップ": "つかみ持ち・つまみ持ち",
+      "センサー": "HERO 2",
+      "スイッチ": "HITS（ラピッドトリガー）",
+      "ポーリングレート": "最大8000Hz",
+      "連続使用時間": "最大90時間",
+      "発売日": "2026年2月"
+    },
+    comment: "マウス初のラピッドトリガー搭載機。クリックの反応距離を物理的に調整可能な次世代機。",
+    price: "¥29,150", amazon: "https://gaming.logicool.co.jp/ja-jp/shop/p/pro-x2-superstrike-mouse", isNew: true
+  },
+  {
+    id: "ultralightx", category: "mouse",
+    maker: "Finalmouse", name: "UltralightX Frostlord",
+    image: "https://www.fumoshop.com/cdn/shop/files/GEMINI.jpg?v=1768984897&width=800",
+    tags: ["35g〜37g", "カーボン素材", "最大8000Hz"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2",
+      "カラー": "フロスト",
+      "形状": "左右対称",
+      "重量": "35g〜37g",
+      "サイズ": "S / M / L（3サイズ展開）",
+      "推奨グリップ": "つかみ持ち・つまみ持ち",
+      "センサー": "PAW3395",
+      "スイッチ": "Omron Optical",
+      "ポーリングレート": "最大8000Hz",
+      "連続使用時間": "最大110時間",
+      "発売日": "2025年"
+    },
+    comment: "カーボンファイバー複合素材による驚異的な軽さが最大の武器。最速エイムを求める人向け。",
+    price: "¥32,800", amazon: "https://www.fumoshop.com/products/finalmouse-ultralightx-frostlord"
+  },
+  {
+    id: "zowie", category: "mouse",
+    maker: "ZOWIE", name: "EC2-CW",
+    image: "https://image.benq.com/is/image/benqco/01-ec2-cw-top-1?$ResponsivePreset$&fmt=png-alpha",
+    tags: ["77g", "1000Hz", "高安定通信"],
+    specs: {
+      "推奨タイトル": "CS2, VALORANT",
+      "カラー": "ブラック",
+      "形状": "エルゴノミクス",
+      "重量": "77g",
+      "サイズ": "123.0 × 65.0 × 42.0 mm",
+      "推奨グリップ": "かぶせ持ち",
+      "センサー": "PAW3370",
+      "スイッチ": "メカニカル",
+      "ポーリングレート": "1000 Hz",
+      "連続使用時間": "最大70時間",
+      "発売日": "2023年5月"
+    },
+    comment: "独自の安定した通信と圧倒的な形状の良さで根強い人気。",
+    price: "¥21,800", amazon: "https://www.amazon.co.jp/dp/B0BTD6Q22P"
+  },
+  {
+    id: "pulsar", category: "mouse",
+    maker: "Pulsar Gaming Gears", name: "X2V2",
+    image: "https://jp.pulsar.gg/cdn/shop/files/X2_v2_Wireless_Mouse_Medium_Black_001_large.png?v=1761309720",
+    tags: ["53g", "4K対応", "左右対称"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2",
+      "カラー": "ブラック / ホワイト",
+      "形状": "左右対称",
+      "重量": "53g",
+      "サイズ": "120.4 × 63.0 × 38.1 mm",
+      "推奨グリップ": "つかみ持ち・つまみ持ち",
+      "センサー": "PAW3395",
+      "スイッチ": "光学式（オプティカル）",
+      "ポーリングレート": "1000 Hz (4K対応)",
+      "連続使用時間": "最大70時間",
+      "発売日": "2023年8月"
+    },
+    comment: "圧倒的な軽さと取り回しの良さ。最新トレンドを押さえた万能機。",
+    price: "¥13,860", amazon: "https://www.amazon.co.jp/dp/xxxxxxx"
+  },
+  {
+    id: "boomslang-20th",
+    category: "mouse",
+    maker: "Razer",
+    name: "Boomslang 20th Anniversary Edition",
+    image: "https://assets3.razerzone.com/OuM59_O2C_24UIP9n9HTS3RZn8w=/300x300/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fh7d%2Fh95%2F10021503270942%2Fboomslang-500x500.png",
+    tags: ["110g", "8KHz", "左右対称", "限定1337台"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2, Collection",
+      "カラー": "トランスルーセントグリーン",
+      "形状": "左右対称",
+      "重量": "110g",
+      "サイズ": "138.4 × 81.9 × 34.5 mm",
+      "推奨グリップ": "つかみ持ち・つまみ持ち",
+      "センサー": "Focus Pro 45K Optical Sensor Gen-2",
+      "スイッチ": "Razer 第4世代オプティカルマウススイッチ",
+      "ポーリングレート": "最大8000 Hz",
+      "連続使用時間": "最大145時間",
+      "発売日": "2025年12月"
+    },
+    comment: "世界1,337台限定の伝説的復刻モデル。最新の45Kセンサーと8Kポーリングを搭載した、実用も可能な究極のコレクターズピース。",
+    price: "¥200,000+",
+    amazon: "https://www.razer.com/jp-jp/gaming-mice/razer-boomslang-20th-anniversary-edition"
+  },
+ 
+
+  // ---------- MONITOR ----------
+  {
+    id: "zowie-xl2566k", category: "monitor",
+    maker: "ZOWIE", name: "XL2566K",
+    image: "https://image.benq.com/is/image/benqco/XL%20Series%20Prosetting?$ResponsivePreset$&fmt=png-alpha", 
+    tags: ["360Hz", "Fast TN", "DyAc⁺", "0.5ms"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2",
+      "画面サイズ": "24.5インチ",
+      "解像度": "FHD (1920x1080)",
+      "リフレッシュレート": "360 Hz",
+      "パネル種類": "Fast TN",
+      "応答速度": "0.5ms (GtG)",
+      "独自機能": "DyAc⁺, Black eQualizer"
+    },
+    comment: "FPSプロ御用達。残像感を極限まで減らすDyAc⁺が強力。勝つためのモニター。",
+    price: "¥97,200", amazon: "https://www.amazon.co.jp/dp/B0BK9B7RPJ", isWarn: true
+  },
+  {
+    id: "asus-pg248qp", category: "monitor",
+    maker: "ASUS", name: "ROG Swift Pro PG248QP",
+    image: "https://dlcdnwebimgs.asus.com/gain/2DDC8872-7B9F-4395-85FE-4D116C96FC75/w717/h525/fwebp", 
+    tags: ["驚異の540Hz", "E-TN", "0.2ms", "G-SYNC"],
+    specs: {
+      "推奨タイトル": "CS2, VALORANT",
+      "画面サイズ": "24.1インチ",
+      "解像度": "FHD (1920x1080)",
+      "リフレッシュレート": "540 Hz (OC)",
+      "パネル種類": "E-TN (Esports TN)",
+      "応答速度": "0.2ms (GtG)",
+      "独自機能": "NVIDIA G-SYNC, ULMB 2"
+    },
+    comment: "最速の540Hz駆動。一瞬の隙も許されない超競技向け最上位モデル。",
+    price: "¥134,800", amazon: "https://www.amazon.co.jp/dp/B0CLTV2Z54", isNew: true
+  },
+  {
+    id: "lg-27gr95qe", category: "monitor",
+    maker: "LG", name: "UltraGear 27GR95QE-B",
+    image: "https://www.lg.com/content/dam/channel/wcms/de/images/monitore/27gr95qe-b_aeu_eedg_de_c/basic-450.jpg", 
+    tags: ["240Hz", "有機EL (OLED)", "WQHD", "0.03ms"],
+    specs: {
+      "推奨タイトル": "Apex Legends, OW2, RPG",
+      "画面サイズ": "27インチ",
+      "解像度": "WQHD (2560x1440)",
+      "リフレッシュレート": "240 Hz",
+      "パネル種類": "OLED (有機EL)",
+      "応答速度": "0.03ms (GtG)",
+      "独自機能": "G-SYNC Compatible, FreeSync"
+    },
+    comment: "有機ELの圧倒的な発色と黒の沈み込み、そして0.03msの超絶応答速度を両立。",
+    price: "¥122,500", amazon: "https://www.amazon.co.jp/dp/B0BY2H2Q3N"
+  },
+
+  // ---------- KEYBOARD ----------
+  {
+    id: "wooting-60he", category: "keyboard",
+    maker: "Wooting", name: "Wooting 60HE",
+    image: "https://mechanicalkeyboards.com/cdn/shop/files/22138-4RAS5-Wooting-60HE.png?v=1721058249&width=750",
+    tags: ["60%", "アナログ入力", "ラピッドトリガー"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2, Apex",
+      "レイアウト": "60%",
+      "スイッチ": "Lekker（ホール効果）",
+      "アクチュエーション": "0.1〜4.0mm（可変）",
+      "ラピッドトリガー": "0.1mm単位",
+      "接続方式": "有線 USB-C",
+      "キーロールオーバー": "全キー同時",
+      "発売日": "2022年"
+    },
+    comment: "アナログ磁気センサー「Lekker Switch」搭載。ラピッドトリガー機能で0.1mm単位の入力制御が可能。FPSプロに最も支持されるキーボード。",
+    price: "¥23,980", amazon: "https://www.amazon.co.jp/s?k=Wooting+60HE", isNew: true
+  },
+  {
+    id: "wooting-two-he", category: "keyboard",
+    maker: "Wooting", name: "Wooting Two HE",
+    image: "https://ssjstoredz.com/cdn/shop/files/31406_1__1___1_-removebg-preview.png?v=1732571631",
+    tags: ["TKL", "アナログ入力", "ラピッドトリガー"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2, Apex",
+      "レイアウト": "TKL（テンキーレス）",
+      "スイッチ": "Lekker（ホール効果）",
+      "アクチュエーション": "0.1〜4.0mm（可変）",
+      "ラピッドトリガー": "0.1mm単位",
+      "接続方式": "有線 USB-C",
+      "キーロールオーバー": "全キー同時",
+      "発売日": "2022年"
+    },
+    comment: "60HEのTKLサイズ版。テンキーレスでデスクスペースを確保しつつ、ファンクションキーも使えるバランス型。",
+    price: "¥26,980", amazon: "https://www.amazon.co.jp/s?k=Wooting+Two+HE"
+  },
+  {
+    id: "razer-huntsman-v3", category: "keyboard",
+    maker: "Razer", name: "Huntsman V3 Pro TKL",
+    image: "https://assets2.razerzone.com/images/pnx.assets/d333bf0d6518ec6a5ca042e6630073bb/500x500-huntsman-v3-pro-8khz-tkl.webp",
+    tags: ["TKL", "アナログ光学", "ラピッドトリガー"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2, OW2",
+      "レイアウト": "TKL（テンキーレス）",
+      "スイッチ": "Razer Analog Optical",
+      "アクチュエーション": "0.1〜4.0mm（可変）",
+      "ラピッドトリガー": "0.1mm単位",
+      "接続方式": "有線 USB-C",
+      "ポーリングレート": "8000Hz",
+      "発売日": "2024年"
+    },
+    comment: "Razer初のアナログ光学スイッチ搭載キーボード。ラピッドトリガー対応で競合するWootingに真っ向勝負。8000Hzポーリングも魅力。",
+    price: "¥34,980", amazon: "https://www.amazon.co.jp/s?k=Razer+Huntsman+V3+Pro+TKL", isNew: true
+  },
+  {
+    id: "logicool-pro-x60", category: "keyboard",
+    maker: "Logicool G", name: "PRO X 60",
+    image: "https://gaming.logicool.co.jp/content/dam/gaming/en/products/pro-x60-wireless-keyboard/layouts/pro-x-60-top-hero-gallery-white-jp.png",
+    tags: ["60%", "有線/無線", "GX Switch"],
+    specs: {
+      "推奨タイトル": "VALORANT, CS2, Apex",
+      "レイアウト": "60%",
+      "スイッチ": "GX Red / Blue / Brown",
+      "接続方式": "有線 / Lightspeed無線 / Bluetooth",
+      "バッテリー": "最大67時間",
+      "ポーリングレート": "1000Hz",
+      "発売日": "2023年"
+    },
+    comment: "Logicool G初の60%キーボード。Lightspeed無線対応で遅延なし。プロゲーマー監修のコンパクトレイアウトが特徴。",
+    price: "¥19,980", amazon: "https://www.amazon.co.jp/s?k=Logicool+PRO+X+60"
+  }
+];
+
+let currentCategory = "mouse";
+let currentFilter = "all";
+let currentSort = "default";
+let currentId = null; 
+
+function makerClass(m){
+  const cleanMaker = m.split(" ")[0]; 
+  return "maker-" + cleanMaker;
+}
+
+function getCategoryDevices() {
+  return DEVICES.filter(d => d.category === currentCategory);
+}
+
+function parsePrice(priceStr) {
+  return parseInt((priceStr || "0").replace(/[^0-9]/g, ""), 10) || 0;
+}
+
+function getFiltered() {
+  let list = getCategoryDevices();
+  if(currentFilter !== "all") {
+    list = list.filter(d => d.maker.includes(currentFilter));
+  }
+  if (currentSort === "abc") {
+    list = [...list].sort((a, b) => a.name.localeCompare(b.name, "en"));
+  } else if (currentSort === "price-asc") {
+    list = [...list].sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+  } else if (currentSort === "price-desc") {
+    list = [...list].sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
+  }
+  return list;
+}
+
+function renderFilters() {
+  const devices = getCategoryDevices();
+  const makers = [...new Set(devices.map(d => d.maker.split(" ")[0]))]; 
+  
+  const frow = document.getElementById("frow");
+  let html = `<div class="fchip active" data-f="all">全て</div>`;
+  makers.forEach(m => {
+    html += `<div class="fchip" data-f="${m}">${m}</div>`;
+  });
+  frow.innerHTML = html;
+
+  frow.querySelectorAll('.fchip').forEach(chip => {
+    chip.addEventListener('mouseenter', playHoverSound);
+    chip.addEventListener('click', (e) => {
+      playClickSound();
+      frow.querySelectorAll('.fchip').forEach(c => c.classList.remove('active'));
+      e.target.classList.add('active');
+      currentFilter = e.target.dataset.f;
+      
+      const filtered = getFiltered();
+      if(filtered.length && !filtered.find(d => d.id === currentId)) {
+        currentId = filtered[0].id;
+      }
+      renderAll();
+    });
+  });
+}
+
+function renderSort() {
+  const srow = document.getElementById("srow");
+  if (!srow) return;
+  srow.querySelectorAll('.sort-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.sort === currentSort);
+    btn.addEventListener('click', (e) => {
+      playClickSound();
+      currentSort = e.target.dataset.sort;
+      srow.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      renderList();
+    });
+    btn.addEventListener('mouseenter', playHoverSound);
+  });
+}
+
+function renderList() {
+  const list = document.getElementById("dlist");
+  const data = getFiltered();
+  
+  if (data.length === 0) {
+    list.innerHTML = `<div style="padding:1rem;color:var(--muted);font-size:0.8rem;text-align:center;">該当するデバイスがありません</div>`;
+    return;
+  }
+
+  list.innerHTML = data.map(d => {
+    const dot = d.isNew ? '<span class="new-dot"></span>' : d.isWarn ? '<span class="new-dot warn-dot"></span>' : "";
+    const topTags = (d.tags || []).slice(0, 3);
+    const tagsHtml = topTags.length ? `<div class="li-tags">${topTags.map(t => `<span class="li-tag">${t}</span>`).join("")}</div>` : "";
+    return `<div class="list-item${d.id === currentId ? " active" : ""}" data-id="${d.id}">
+      <div class="li-name">${dot}${d.name}</div>
+      <div class="li-maker ${makerClass(d.maker)}">${d.maker}</div>
+      ${tagsHtml}
+      <div class="li-price">${d.price}</div>
+    </div>`;
+  }).join("");
+
+  list.querySelectorAll(".list-item").forEach(el => {
+    el.addEventListener('mouseenter', playHoverSound);
+    el.addEventListener('click', () => { 
+      playClickSound();
+      currentId = el.dataset.id; 
+      renderAll(); 
+    });
+  });
+}
+
+function renderDetail() {
+  setRandomBackground();
+  if (!currentId) {
+    const mouseCount = DEVICES.filter(d => d.category === "mouse").length;
+    const monitorCount = DEVICES.filter(d => d.category === "monitor").length;
+    const keyboardCount = DEVICES.filter(d => d.category === "keyboard").length;
+
+    document.getElementById("detail").innerHTML = `
+      <div class="home-wrapper">
+        <div class="home-top-badge">
+          <span class="dot"></span>
+          GAMING DEVICE PLATFORM
+        </div>
+        
+        <div class="home-accent-text">V 2.0</div>
+        <h1 class="home-main-title">gearforce</h1>
+        
+        <p class="home-subtitle">
+          妥協という概念がない<br>
+          新世代デバイスプラットフォーム
+        </p>
+
+        <div class="home-status-bar">
+          <i>✔</i> すべての機能は正常に動作しています。
+        </div>
+
+        <div class="home-search-bar-wrapper">
+          <div class="home-search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="device-search" placeholder="デバイス名やメーカーを検索..." autocomplete="off">
+            <div class="home-search-btn">SEARCH ➔</div>
+          </div>
+          <div class="search-suggestions" id="search-suggestions"></div>
+        </div>
+        
+        <div class="home-stats-container">
+          <div class="home-stat-card">
+            <div class="home-stat-num">${mouseCount}</div>
+            <div class="home-stat-label">登録マウス数</div>
+          </div>
+          <div class="home-stat-card">
+            <div class="home-stat-num">${monitorCount}</div>
+            <div class="home-stat-label">登録モニター数</div>
+          </div>
+          <div class="home-stat-card">
+            <div class="home-stat-num">${keyboardCount}</div>
+            <div class="home-stat-label">登録キーボード数</div>
+          </div>
+          <div class="home-stat-card">
+            <div class="home-stat-num">24/7</div>
+            <div class="home-stat-label">システム稼働率</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURES SECTION -->
+      <div class="features-section">
+        <div class="features-label">
+          <span class="features-label-dot"></span>
+          FEATURES
+        </div>
+        <h2 class="features-title">gearforce <span class="features-title-jp">の強み</span></h2>
+        <div class="features-divider"></div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-num">01</div>
+            <div class="feature-icon">⚡</div>
+            <div class="feature-body">
+              <div class="feature-name">精密なスペック比較</div>
+              <div class="feature-desc">DPI・ポーリングレート・重量など、プロが重視するデータを一覧で確認。感覚ではなく数値で選ぶ。</div>
+            </div>
+            <div class="feature-line"></div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-num">02</div>
+            <div class="feature-icon">🎯</div>
+            <div class="feature-body">
+              <div class="feature-name">メーカー別フィルター</div>
+              <div class="feature-desc">Razer・Logicool・ZOWIEなど主要ブランドを瞬時に絞り込み。目的のデバイスへ最短ルートで到達。</div>
+            </div>
+            <div class="feature-line"></div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-num">03</div>
+            <div class="feature-icon">🔍</div>
+            <div class="feature-body">
+              <div class="feature-name">リアルタイム検索</div>
+              <div class="feature-desc">デバイス名・メーカー名をタイプするだけで候補を即提示。探す手間をゼロに近づける。</div>
+            </div>
+            <div class="feature-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEWS SECTION -->
+      <div class="news-section">
+        <div class="news-panel">
+          <div class="news-panel-header">
+            <div class="news-panel-left">
+              <span class="news-bell">🔔</span>
+              <span class="news-panel-title">お知らせ</span>
+            </div>
+            <span class="news-count">1件</span>
+          </div>
+          <div class="news-list">
+
+            <!-- ↓ここにお知らせを追加（コピーして使ってください） -->
+            <div class="news-item">
+              <div class="news-item-top">
+                <span class="news-tag news-tag-update">通知</span>
+                <span class="news-pin">📌</span>
+                <span class="news-item-title">gearforceリリース！</span
+              </div>
+              <div class="news-item-body">
+                gearforceリリース！ご愛顧お願いします
+              </div>
+              <div class="news-item-date">5月24日</div>
+            </div>
+            <!-- ここまで -->
+
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTICE SECTION -->
+      <div class="notice-section">
+        <div class="notice-header">
+          <span class="notice-icon">⚠</span>
+          <span class="notice-title">注意事項</span>
+        </div>
+        <div class="notice-body" id="notice-body">
+          ここに注意事項を入力してください...
+        </div>
+      </div>
+    `;
+
+    // 検索機能のロジックをセットアップ
+    setupSearch();
+
+    // stat-card 3D追跡
+    document.querySelectorAll('.home-stat-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width / 2;
+        const y = e.clientY - r.top - r.height / 2;
+        const rotY =  (x / (r.width  / 2)) * 18;
+        const rotX = -(y / (r.height / 2)) * 18;
+        card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.06)`;
+        card.style.boxShadow = `${-rotY * 0.5}px ${rotX * 0.5}px 30px rgba(0,0,0,0.6)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        card.style.boxShadow = '0 8px 20px rgba(0,0,0,0.4)';
+      });
+    });
+
+    return;
+  }
+
+  const d = DEVICES.find(x => x.id === currentId) || getCategoryDevices()[0];
+  if (!d) return;
+
+  const imgBadge = d.isNew ? '<div class="img-badge badge-new">NEW</div>' : d.isWarn ? '<div class="img-badge badge-warn">後継あり</div>' : "";
+  const tagsHtml = d.tags ? d.tags.map(t => `<div class="spec-tag">${t}</div>`).join("") : "";
+
+  let specsHtml = "";
+  if (d.specs) {
+    specsHtml = Object.entries(d.specs).map(([key, val]) => {
+      const isHighlight = val.includes("Hz") || val.includes("g") || val.includes("OLED");
+      const valClass = isHighlight ? "spec-highlight" : "";
+      return `<tr><td>${key}</td><td class="${valClass}">${val}</td></tr>`;
+    }).join("");
+  }
+
+  document.getElementById("detail").innerHTML = `
+    <div class="detail-inner">
+      <div class="dd-header">
+        <span class="dd-name">${d.name}</span>
+        <span class="dd-maker ${makerClass(d.maker)}">${d.maker}</span>
+      </div>
+      
+      <div class="img-area">
+        <img src="${d.image}" alt="${d.name}" onerror="this.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 100 100\\'%3E%3Ctext y=\\'50\\' x=\\'50\\' dominant-baseline=\\'middle\\' text-anchor=\\'middle\\' font-size=\\'10\\' fill=\\'%236b7280\\'%3ENo Image%3C/text%3E%3C/svg%3E'"/>
+        ${imgBadge}
+      </div>
+
+      ${tagsHtml ? `<div class="tags-container">${tagsHtml}</div>` : ""}
+
+      <table class="spec-table">
+        ${specsHtml}
+      </table>
+
+      <div class="comment-box">${d.comment}</div>
+
+      <div class="price-row">
+        <div>
+          <span class="price-label">参考価格</span>
+          <span class="price-note">※価格は変動する場合があります</span>
+        </div>
+        <div class="price-main">${d.price}</div>
+      </div>
+      
+      <a class="cta-btn" href="${d.amazon}" target="_blank">Amazonでチェック</a>
+    </div>
+  `;
+  
+  const ctaBtn = document.querySelector('.cta-btn');
+  if (ctaBtn) ctaBtn.addEventListener('mouseenter', playHoverSound);
+
+  // spec-table 各行に3D追跡
+  document.querySelectorAll('.spec-table tr').forEach(row => {
+    row.style.transition = 'transform 0.1s ease, box-shadow 0.1s ease, background 0.2s';
+    row.addEventListener('mousemove', e => {
+      const r = row.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      const rotY =  (x / (r.width  / 2)) * 8;
+      const rotX = -(y / (r.height / 2)) * 8;
+      row.style.transform = `perspective(400px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.03)`;
+      row.style.boxShadow = `0 6px 20px rgba(0,0,0,0.5)`;
+      row.style.zIndex = '1';
+      row.style.position = 'relative';
+    });
+    row.addEventListener('mouseleave', () => {
+      row.style.transform = 'perspective(400px) rotateX(0deg) rotateY(0deg) scale(1)';
+      row.style.boxShadow = '0 2px 8px rgba(0,0,0,0.2)';
+      row.style.zIndex = '';
+    });
+  });
+}
+
+// ==========================================
+// 検索機能のセットアップ
+// ==========================================
+function setupSearch() {
+  const searchInput = document.getElementById('device-search');
+  const suggestionsBox = document.getElementById('search-suggestions');
+
+  if (!searchInput || !suggestionsBox) return;
+
+  // 検索入力時の処理
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase().trim();
+    
+    if (!query) {
+      suggestionsBox.style.display = 'none';
+      suggestionsBox.innerHTML = '';
+      return;
+    }
+
+    // デバイス名またはメーカー名でフィルタリング
+    const matches = DEVICES.filter(d => 
+      d.name.toLowerCase().includes(query) || 
+      d.maker.toLowerCase().includes(query)
+    );
+
+    if (matches.length > 0) {
+      suggestionsBox.innerHTML = matches.map(d => `
+        <div class="suggestion-item" data-id="${d.id}">
+          <div class="sugg-info">
+            <span class="sugg-name">${d.name}</span>
+            <span class="sugg-maker ${makerClass(d.maker)}">${d.maker}</span>
+          </div>
+          <span class="sugg-cat">${d.category.toUpperCase()}</span>
+        </div>
+      `).join('');
+      suggestionsBox.style.display = 'block';
+
+      // 候補をクリックしたときの処理
+      suggestionsBox.querySelectorAll('.suggestion-item').forEach(item => {
+        item.addEventListener('mouseenter', playHoverSound);
+        item.addEventListener('click', () => {
+          playClickSound();
+          const targetId = item.dataset.id;
+          const targetDevice = DEVICES.find(x => x.id === targetId);
+
+          // 状態を更新して画面遷移
+          currentCategory = targetDevice.category;
+          currentFilter = "all";
+          currentId = targetId;
+
+          // 左メニューのカテゴリタブも連動して切り替え
+          document.querySelectorAll('.cat-tab').forEach(t => {
+            if (t.dataset.cat === currentCategory) {
+              t.classList.add('active');
+            } else {
+              t.classList.remove('active');
+            }
+          });
+
+          renderFilters();
+          renderAll();
+        });
+      });
+    } else {
+      suggestionsBox.innerHTML = '<div class="suggestion-empty">一致するデバイスがありません</div>';
+      suggestionsBox.style.display = 'block';
+    }
+  });
+
+  // 検索バーの外側をクリックしたらサジェストを閉じる
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.home-search-bar-wrapper')) {
+      suggestionsBox.style.display = 'none';
+    }
+  });
+}
+
+function renderAll() {
+  renderSort();
+  renderList();
+  renderDetail();
+}
+
+// ==========================================
+// 初期化
+// ==========================================
+
+document.querySelectorAll('.cat-tab').forEach(tab => {
+  tab.addEventListener('click', (e) => {
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    e.target.classList.add('active');
+    
+    currentCategory = e.target.dataset.cat;
+    currentFilter = "all";
+    currentSort = "default";
+    currentId = null; // ホーム画面に戻る
+    
+    renderFilters(); 
+    renderAll();     
+  });
+});
+
+// ==========================================
+// フッター連携
+// ==========================================
+document.addEventListener('click', e => {
+  // カテゴリリンク
+  const navItem = e.target.closest('[data-cat]');
+  if (navItem && navItem.classList.contains('footer-nav-item')) {
+    const cat = navItem.dataset.cat;
+    currentCategory = cat;
+    currentFilter = 'all';
+    currentSort = 'default';
+    currentId = null;
+    document.querySelectorAll('.cat-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.cat === cat);
+    });
+    renderFilters();
+    renderAll();
+    document.getElementById('detail-panel').scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  // サウンドトグル
+  if (e.target.closest('#footer-sound-btn')) {
+    document.getElementById('sound-toggle')?.click();
+    const icon = document.getElementById('footer-sound-icon');
+    if (icon) icon.textContent = isSoundEnabled ? '🔊' : '🔇';
+  }
+});
+
+setRandomBackground();
+renderFilters();
+renderAll();
+
+// ==========================================
+// コピー・保存防止
+// ==========================================
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('dragstart', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  // Ctrl+S / Ctrl+U / Ctrl+P / Ctrl+C / Ctrl+A / F12
+  if (e.ctrlKey && ['s','u','p','c','a'].includes(e.key.toLowerCase())) e.preventDefault();
+  if (e.key === 'F12') e.preventDefault();
+});
+
+</script>
+</body>
+</html>
